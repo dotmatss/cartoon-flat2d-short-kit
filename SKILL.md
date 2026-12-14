@@ -54,7 +54,7 @@ Between stops, decide with the references and keep going.
 | `references/sound_and_subtitles.md` | voice, word timings, sound, subtitles, languages, delivery |
 | `references/known_errors.md` | symptom → cause → fix |
 | `kit/character/` | the character system (`build.ts`, `skeleton.ts`, `motion.ts`, `paint.ts`, `hats.ts`, `props3.ts`, `debug.ts`) |
-| `kit/` | set toolkit: `light.ts`, `sea.ts`, `ink.ts`, `painted_wood.ts`, `materials.ts`, `builder.ts`, `rope.ts`, `cloth.ts` |
+| `kit/` | set toolkit: `light.ts`, `sea.ts`, `ink.ts`, `painted_wood.ts`, `pbr.ts`, `materials.ts`, `builder.ts`, `rope.ts`, `cloth.ts` |
 | `examples/pirate_ship/` | a complete 10 s shot to copy: set, lights, cast, acting, camera, checks |
 | `checkers/` | `camera_check.ts`, `contacts.ts` (no render needed); `flaw_scan.py`, `hit_scan.py`, `cam_dump.cjs` (on renders) |
 | `audio/` | `voice_prep.py`, `sound.py`, `sfxlib.py`, `loudness.py` |
@@ -76,6 +76,13 @@ Between stops, decide with the references and keep going.
 - If this environment cannot render (no Node, no browser), say so plainly: idea, script, production sheet and code can still be done here; the render runs on the user's computer.
 
 ### Step 1. Script → `references/script.md`
+- **Language & pacing choice (always ask first):** The user creates content primarily for the Philippines. Before drafting the script, ALWAYS prompt the user (via `ask_question`) to pick:
+  - **Language & style:**
+    1. `(Recommended) Filipino Taglish (casual natural Pinoy narration)` — conversational Tagalog + English mix like a natural Pinoy Shorts/Reels narrator (avoid formal textbook Tagalog; keep natural English terms for visual/technical nouns and measurements).
+    2. `Casual Filipino (conversational Tagalog)`
+    3. `English`
+    4. `Both English and Filipino Taglish`
+  - **Narration-first, 2–3 s visual pacing & script-driven duration:** The narrator is the primary storyteller with a strong opening hook and natural conversational Taglish pacing (let the script + breathing pauses set the exact duration; never rush or speed-compress audio). Follow `references/script.md` §6 and `references/camera_and_cuts.md` §2/§4: introduce a meaningful visual change every 2–3 s, break complex mechanisms into step-by-step in-place visual stages without idle characters, use limited purposeful character lines (0–4), connect locations with process-tracking transitions, and keep on-screen text minimal (one key focus per beat).
 - Idea: a real mechanism with a spectacular or ridiculous side. Check every fact of "the truth" with a search; if a fact does not hold, drop it or change idea.
 - Script: hook "He + past-tense verb", ~205-235 words, one big exaggeration, an ending that loops into the first frame. Count the G list with numbers before showing it.
 - Mostly narrator: 0-4 short lines from characters, never a conversation.
@@ -87,14 +94,14 @@ Between stops, decide with the references and keep going.
 
 ### Step 3. The set, with an approved still → `references/look_and_light.md`
 - Write the set's level spec first: every part with its detail, materials, lights and living elements. Then build it complete, once. Never build a basic version to improve later.
-- Build it from functions you can reuse (see `examples/pirate_ship/ship.ts`, `world.ts`, `props.ts`): `Builder`, `paintedWood`, `Ropes`, `cloth`, `inkOutline`, `Sea`.
+- Build it from functions you can reuse (see `examples/pirate_ship/ship.ts`, `world.ts`, `props.ts`): `Builder`, `paintedWood`, `kit/pbr.ts`, `Ropes`, `cloth`, `inkOutline`, `Sea`. Follow `references/look_and_light.md` §7 for stylized-realistic 3D sets: layered PBR architecture, sculpted terrain and foliage, open-lattice steelwork, multi-zone spacing ≥ 80 m, volumetric 2D FBM GLSL fire/smoke/steam shaders (never spike cones or solid smoke blobs), and unobstructed world signage — while keeping characters strictly flat 2D cards (`kit/character/`).
 - Light: one preset per time of day (`examples/pirate_ship/lights.ts`): a strong warm key with a crisp shadow, a blue fill, a painted sky over a free HDRI. Neutral tone mapping. Night is blue and bright, never black. Light comes from sources you can see.
 - Put everything in `layout.ts` as numbers (marks, sizes, timing, camera): the scene and the checkers read the same numbers.
 - Render ONE still at 540x960, look at it, then one at 1080. **Stop 3:** the user approves the still before anything moves.
 
 ### Step 4. The characters → `references/character_sheet.md`, `references/character_techniques.md`
-- `cast.ts` is data only: a `Style3` (clothes in layers, hat or hair, at most one mark on the face) and a resting `Face`. 2-4 big saturated shapes per character; invented designs, never another series' characters.
-- Unit: D = one head width. The characters hang from the set in a group scaled to `D_SCALE` (0.5 m per D in the example).
+- **Characters (`cast.ts`):** `cast.ts` is data only (`Style3` + resting `Face`), built with `buildCharacter()` from `kit/character/build.ts`. Design fresh, story-specific characters for each video reflecting authentic modern & traditional Filipino everyday identity (casual pambahay/street outfits, relatable local flavor — zero stereotypes). Do **not** use the legacy "Kuya Matss" host character (`kit/character/kuyaMatss.ts`). Characters act, demonstrate, and react visually without competing with or interrupting the narrator.
+- Unit: D = one head width. The characters hang from the set in a group scaled to `D_SCALE` (0.48–0.5 m per D).
 - Built in: face shade that follows the site light (`applySiteLight`), clothes painted on an invisible cylinder, a skeleton with two-bone IK and planted feet, staged face changes (`faceChange`).
 - To see the skeleton: the `PirateShipSkeleton` composition, the `skeleton` prop, or `setSkeletonDebug(true)` from `kit/character/debug.ts`.
 
@@ -130,7 +137,7 @@ Between stops, decide with the references and keep going.
 ## Rules that are never broken
 - Characters are 2D cards: the face always to camera, the body turns only around the vertical axis. Never a 3D volume puppet.
 - Everything sharp (blur only towards the edges, and only sometimes). Varied colour, no sepia cast; no purple or dirty-pink cast on walls and skies.
-- Word-by-word subtitles always on. No on-screen text except signs that belong to the world. No call to action.
+- Word-by-word subtitles always on. Keep all captions and world signs clean, unobstructed, and inside safe frame margins (posts behind/below signboards; zero overlap with props or characters). No on-screen text except signs that belong to the world. No call to action.
 - Music very low; no sound effect that sounds like a voice.
 - What the user approved is not touched again. At most two rounds per piece, and only for serious faults.
 - Study a style by measuring it; never copy another channel's scripts, characters, shots, frames, voices or sounds.

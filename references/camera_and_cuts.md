@@ -25,7 +25,16 @@ Purpose: the measured lens, framing, camera-move and transition numbers of the t
 | Reaction hold | 1-4 per video, 12-31 f of still camera while the character changes every ≤ 8 f | two equal keys |
 | Follow the object | 1-3 per video, object in the central third | aim at the object |
 
-Rhythm: median shot 2.5-3.4 s (minimum 0.5 s); 10-18 transitions per minute; 17-30 framing changes per minute; first transition at 0.8-3.1 s.
+Rhythm: introduce a **meaningful visual change every 2–3 seconds** (~60–90 f) via purposeful camera movement, scale shift, close-up, cutaway stage, or object interaction—never hold a static composition across a long explanation.
+
+### Step-by-step mechanism breakdown (within one continuous environment)
+Break complex technical explanations into sequential 2–3 s visual stages inside the established set rather than showing one static wide shot:
+1. Establish the appliance/structure in context.
+2. Push closer to the active surface or component.
+3. Reveal internal parts (in-place cutaway/X-ray: e.g. copper induction coil, burner crown, turbine blades).
+4. Animate the invisible physical process (magnetic field, eddy currents, waste-heat convection, electricity flow).
+5. Show the physical effect (cookware heating, boiling steam, generator output, emissions impact).
+Every visual change must serve understanding or storytelling—never add meaningless motion.
 
 ## 3. Hook (0-3 s)
 - f0 = lead character facing camera + object + verb, already moving; never an empty set.
@@ -46,7 +55,12 @@ Each video picks one family (cuts, cross-fades or trips) and keeps it. Transitio
 | Trip through a frame (window, door) | scale ×0.21 in 16 f; the camera crosses the frame centred (optional) |
 | Screen that turns out to be a monitor | pull-back of 20-27 f (optional) |
 
-Build each place at its own world offset (e.g. 200 m apart), so a change of place is a cut or a cross-fade, never a camera trip.
+Build unrelated places at separate world offsets (≥ 80 m apart) when a cut is intended, OR connect related locations physically in one continuous 3D world when the transition itself explains a real-world process.
+
+### Connected process transitions (documentary continuity)
+- **Reuse the established environment:** When explaining an object already shown (e.g. a stove or appliance in a kitchen), push smoothly into the actual object in-place (with an animated cutaway/X-ray) instead of cutting to an unrelated void background.
+- **Track the physical link:** When moving from a household to infrastructure (e.g. kitchen → power plant), glide the camera along the real physical path: appliance → power cord → wall outlet → electric meter → exterior distribution poles → substation → transmission towers → power plant machinery.
+- **Characters step aside for technical macros:** Do not force characters into technical cutaways or machinery close-ups; bring them back naturally for human reactions and narrative beats.
 
 ## 5. Loop
 The last shot ends with the same subject, centre, size and camera speed as f0. Check it with a strip of the last 12 f + the first 6 (one ~800 px sheet) and the mean per-pixel difference between the last frame and f0.

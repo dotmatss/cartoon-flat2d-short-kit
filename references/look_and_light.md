@@ -71,3 +71,23 @@ Measure **one frame of every place** and the lead's face in one of them; one lin
 - Repeated pieces with variation: ±5 % value, ±3° hue, rotation and scale from a fixed seed.
 - Closed set: no cut wall and no sky inside an interior along the whole camera path.
 - External `.glb` models are optional; the scene must still build without them.
+
+## 7. Stylized-realistic PBR 3D environments (approved cinematic upgrade)
+When building rich industrial, architectural, domestic, or outdoor worlds behind flat 2D cartoon characters:
+- **Keep characters 100% flat 2D cards** (`kit/character/`, `NeutralToneMapping`); elevate only the 3D world around them.
+- **Procedural PBR materials (`kit/pbr.ts` + custom canvas PBR):** use cached albedo + roughness + bump textures (`pbrSteel` with subtle oxide corrosion, `pbrConcrete` with formwork seams, wood grain, corrugated metal roofing, silicon PV solar cell grids, crushed coal, organic grass meadow) rather than flat solid-color surfaces.
+- **Layered 3D geometry, recognizable real-world modeling & environmental depth (zero plain/empty scenes):**
+  - *Recognizable everyday & industrial objects:* model appliances, electrical gear, tools, and machinery with functional real-world details—duplex wall outlets with recessed Type A/B prong/ground slots, molded plugs with strain-relief boots and curved cables, glass-dome kWh meters with registers & conduits, gas stoves with rotary knobs & spider grates, induction cookers with concentric target markings & touch controls, and finned substation transformers with ceramic bushings—never generic plain boxes.
+  - *Exteriors & backgrounds:* multi-layered vertex-sculpted mountain ranges textured with rocky-and-forested PBR slopes + aerial perspective haze (avoid flat landscapes or sharp low-poly cones), volumetric sky cloud decks, multi-tiered branching trees, boulders, walkways, and fences.
+  - *Interiors:* fully enclosed ceilings and walls along the entire camera path, recessed cabinet doors with handles, range hoods/fixtures, slatted/framed windows with exterior backdrop, pendant practical lights, and everyday lived-in props.
+  - *Industrial/mechanical:* asphalt access roads with lane markings, open-lattice steel trusses and transmission pylons (4 tapered legs + X-bracing + insulators), structural ribs, catwalks, handrails, piping, yard floodlights, lit control windows, and `InstancedMesh` bolts/fasteners so dark metal reads with clear depth.
+- **Organic volumetric GLSL fire, heat plumes & smoke/steam:**
+  - *Fire & heat:* render flames and rising thermal convection with crossed `ShaderMaterial` planes driven by upward-flowing 2D FBM turbulence, soft teardrop falloff, additive blending, and warm dynamic point lights (blue-white inner gas jets, amber-orange waste-heat tongues, roaring furnace glow) — never sharp `ConeGeometry` spikes or flat solid toruses.
+  - *Smoke & steam:* render smokestack exhaust, cooling-tower plumes, geothermal vents, and cooking steam with multi-plane crossed 2D FBM `ShaderMaterial` plumes featuring wind drift, directional top-lit shading, and feathered alpha edges — never solid `SphereGeometry` or `DodecahedronGeometry` blobs.
+- **Multi-zone isolation:** space distinct 3D world zones ≥ 80 m apart (wider than the largest terrain plane) so neighboring hills, foliage, or grounds never bleed across zones.
+- **Clean, unobstructed signage & on-screen text:**
+  - Mount signposts behind (`z < 0`) and below the signboard frame; keep gauge needles, suspension rods, pylons, and characters outside the camera-to-sign sightline.
+  - Preserve generous margins around world signs and word-by-word captions so text never overlaps foreground geometry or clips at frame edges.
+- **Underwater & atmospheric lighting:** `FogExp2` attenuation, overhead directional sunlight with soft shadows, feathered additive volumetric light shafts (`lightRayTexture()`), animated 2D Voronoi caustics (`causticTexture()`), instanced drifting sediment/bubbles, and warm tungsten practical lights (`#ffb24c`) inside interiors for warm-vs-cool contrast.
+
+

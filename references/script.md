@@ -116,3 +116,18 @@ Count words with `wc -w` on the text, never by eye. Report the G list as one lin
 - `voice_<lang>.txt` per language: one sentence per line, no stage directions.
 - A note for the user: record or generate the voices (male narrator, any TTS or a real voice) at speed 1.1-1.2 and drop them in as `voice_<lang>.mp3`.
 - Title per language and a pinned comment with a dividing question ("Who was right…?").
+
+## 6. Narration-first educational documentary mode (recommended for explainers)
+When creating an educational story video with flat 2D characters in realistic 3D worlds:
+- **Narration-first storytelling:** The narrator is the primary storyteller—driving the hook, curiosity, mechanism explanation, demonstration, and reveal in natural conversational Taglish (English technical terms kept intact).
+- **Strong opening hook:** Open immediately with a surprising paradox or question (no generic greetings), then reveal answers gradually.
+- **Script-driven duration & natural pacing:** Let the script's natural spoken delivery plus comfortable pauses (0.35–0.65 s between sentences/beats) set the final video duration and frame count. Never time-compress (`atempo`) or rush audio to force a fixed 60 s or 90 s runtime.
+- **Limited, purposeful character dialogue:** Use 0–4 short character lines only when they add humor, emotion, or dramatic emphasis. Characters participate primarily through gestures, facial expressions, reactions, and physical demonstrations—and step out of frame during technical macro demonstrations.
+- **Audio-visual synchronization:** Compute every beat's `startFrame`, `speakEndFrame`, and `endFrame` directly from the generated audio clips. Lip-sync characters (`talk()`) only on their own short lines; synchronize camera pushes, demonstrations, and reactions to the exact narration words.
+- **Visual-first storytelling & minimal on-screen text:**
+  - Show at most **one** key number or short label (1–4 words) per beat, hiding unrelated signs until their beat arrives.
+  - Let environments, animations, and demonstrations carry the explanation rather than repeating narration in text.
+  - Use explicit flex `columnGap` in word-by-word captions so adjacent words never touch or clip.
+
+
+

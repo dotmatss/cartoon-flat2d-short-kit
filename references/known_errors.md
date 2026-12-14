@@ -12,6 +12,10 @@ Purpose: every row came from a real failure; read it when setting up a project a
 | Two languages rendered at once: one dies with SIGTERM | both bundle at the same time | one language, then the other, never in parallel |
 | Remotion writes a silent audio track | render without audio | when muxing: `-map 0:v:0 -map 1:a:0` |
 | `tsc` breaks on draft files | stray `.ts` files inside `out/` | name drafts `.txt` |
+| `Error: write EOF` on frame 0 during Windows `remotion render` | Remotion compositor's bundled ffmpeg stdin pipe drops inside Windows sandbox | render JPEG/PNG frames via `@remotion/renderer` `renderFrames` (`concurrency: 2-3`), then encode and mux audio with system `ffmpeg` |
+| `ffmpeg` cannot find `element-%d.jpeg` on ≥ 1,000-frame renders | Remotion zero-pads 4-digit frame sequences (`element-0000.jpeg`) | match digit width with `-i frames/element-%04d.jpeg` |
+| Node batch still script hangs after finishing all renders | `await browser.close()` stalls on an open Windows Puppeteer handle | fire-and-forget `browser.close().catch(() => {})` and exit cleanly with `setTimeout(() => process.exit(0), 250)` |
+| `NaN` audio warning in NumPy procedural pad fade (`sin(pi) ** p`) | float32 `sin(pi)` evaluates slightly negative (`-1e-7`) before fractional power | clamp with `np.maximum(0.0, np.sin(...)) ** p` |
 
 ## Engine
 | Symptom | Cause | Fix |
@@ -42,6 +46,10 @@ Purpose: every row came from a real failure; read it when setting up a project a
 | Blur in the centre ("zombies") | aperture or depth blur on | depth blur off; everything sharp |
 | Flicker or one-frame pops in the final video | a piece appears, vanishes or blinks | `checkers/flaw_scan.py` on the render; look at every sheet |
 | A character inside a set piece | stage positions or paths collide | debug render with HIT logging + `checkers/cam_dump.cjs` + `checkers/hit_scan.py` |
+| Neighboring zone's terrain bleeds into another zone's foreground | zones spaced closer than the largest terrain half-width | space zone origins ≥ 80 m apart (exceeding largest terrain plane width) |
+| Flames/heat look like sharp spikes or smoke looks like cartoon balls | `ConeGeometry` flames or `DodecahedronGeometry`/`SphereGeometry` smoke | use crossed 2D FBM GLSL `ShaderMaterial` planes with soft feathered edges, upward turbulence, wind drift, and directional shading (`look_and_light.md` §7) |
+| Plain flat ground, blocky house, or sharp cone mountains | untextured `PlaneGeometry`, `ConeGeometry` hills, bare cube structures | use vertex-displaced terrain + procedural PBR grass/roof/solar textures, smooth multi-octave distant ridges, foliage, boulders, and layered architectural trim |
+| Signpost, rod, pylon, or character overlaps or crops sign text | mounting posts at `z=0` inside sign plane or camera behind foreground prop | mount posts behind (`z < 0`) and below the sign frame; clear the camera-to-sign sightline and verify margins on the contact sheet |
 
 ## Characters
 | Symptom | Cause | Fix |
